@@ -1,0 +1,30 @@
+"""Single authoritative registry for the reference Project Xi architecture."""
+
+import yaml
+
+from .paths import REPOSITORY_ROOT
+
+
+PRIMARY_MODEL = yaml.safe_load((REPOSITORY_ROOT / "configs/model.yaml").read_text())
+PRIMARY_MODEL.pop("final_lockbox_accessed")
+PRIMARY_MODEL["calibration_end"] = str(PRIMARY_MODEL["calibration_end"])
+
+STATE_BENCHMARKS = ("XI", "LINEAR", "ALTERNATIVE_XI", "PERSISTENCE")
+
+STATE_ABLATIONS = {
+    "NO_METRIC_NORMALISATION": "NO-RIEMANN",
+    "METRIC_NORMALISED_K4": "GAMMA-INCUMBENT",
+    "METRIC_NORMALISED_K2": "K-INCUMBENT",
+    "LONG_CAUSAL_MEMORY": "MEMORY-INCUMBENT",
+    "WEAKER_GATE_REGULARISATION": "GATE-INCUMBENT",
+}
+
+RESPONSE_ABLATIONS = ("EXISTING_RESPONSE", "START_END")
+ALLOCATOR_ABLATIONS = ("EXISTING_ACTIVE_SLEEVE", "JOINT_ANCHORED_AR1", "JOINT_ANCHORED_AR2")
+
+REFERENCE_METRICS = {
+    "state_mse": 1.1203810946982375,
+    "rank_ic": 0.08051064265247648,
+    "sharpe": 1.3006143159735462,
+    "active_ir": 0.6125350853370272,
+}

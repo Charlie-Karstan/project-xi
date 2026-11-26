@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite Project Xi."
+title: Project Xi
+type: software
+authors:
+  - family-names: Karstan
+    given-names: Charlie
+version: 1.0.0

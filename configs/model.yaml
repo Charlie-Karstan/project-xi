@@ -1,0 +1,11 @@
+name: XI
+horizon: 42
+response: START_END
+allocator: BALANCED_SEPARATED
+active_risk: 0.01
+smoothing_half_life: 21
+transaction_cost_bps: 5.0
+latent_dim: 3
+regimes: 2
+calibration_end: 2012-01-09
+final_lockbox_accessed: false
